@@ -19,8 +19,8 @@ pipeline {
                 withCredentials([usernamePassword(credentialsId: 'dockerhub-credentials',
                     usernameVariable: 'DOCKER_USER', passwordVariable: 'DOCKER_PASS')]) {
                     sh 'echo $DOCKER_PASS | docker login -u $DOCKER_USER --password-stdin'
-                    sh 'docker tag surnameapp:latest $DOCKER_USER/surnameapp:latest'
-                    sh 'docker push $DOCKER_USER/surnameapp:latest'
+                    sh 'docker tag jenkins-pipeline-chechulina:latest $DOCKER_USER/jenkins-pipeline-chechulina:latest'
+                    sh 'docker push $DOCKER_USER/jenkins-pipeline-chechulina:latest'
                 }
             }
         }
